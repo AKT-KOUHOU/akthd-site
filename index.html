@@ -365,7 +365,9 @@
     nav li a { display: block; padding: 16px 0; border-bottom: 1px solid var(--gray-line); }
     nav a:not(.nav-contact)::after { display: none; }
     nav .nav-contact { margin-top: 16px; text-align: center; background: var(--akt-blue); border-color: var(--akt-blue); color: var(--white); padding: 14px; }
-    .hero { min-height: 620px; }
+    /* スマホ：画面の高さに固定せず中身に合わせて伸ばす（低い画面で見出しがヘッダーの下にもぐらないように） */
+    .hero { height: auto; min-height: min(100svh, 920px); max-height: none; }
+    .hero .main { padding-top: 112px; }
     .hero h1 { font-size: 26px; }
     .hero p { font-size: 15px; }
     .hero .main { padding-bottom: 40px; }
