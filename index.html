@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>株式会社AKTホールディングス</title>
+<meta name="description" content="株式会社AKTホールディングスは、開発販売・導入支援・測量解析を担うグループ各社をつなぎ、AKTグループ全体を統括する会社です。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="株式会社AKTホールディングス">
+<meta property="og:description" content="開発販売・導入支援・測量解析を担うグループ各社をつなぎ、AKTグループ全体を統括する会社です。">
+<meta property="og:image" content="images/hero.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2300295F'/%3E%3Ctext x='32' y='41' font-family='Arial' font-weight='700' font-size='22' fill='white' text-anchor='middle'%3EAKT%3C/text%3E%3C/svg%3E">
+<!--
+  AKTホールディングス Webサイト（社内検討用・非公開の試作）
+  作成: 2026-10-27
+    v2: 写真入りのリッチなデザインに変更
+    v3: 主語をHDに統一。組織図・HDの役割を追加
+    v4 (2026-12-15): 公開版に近い見た目に変更。
+        ・「要確認」「仮」ラベルと検討用の帯を外した（未確定の箇所は「〇〇」で仮置き。一覧は 要確認一覧.md）
+        ・最小構成に絞った（代表メッセージ・沿革・ニュースを外した）
+        ・お問い合わせは電話・メールの掲載のみ（フォームなし）
+        ・スマホ用メニュー、現在地のハイライト、ページ説明文・OGP・favicon・構造化データを追加
+  写真: shared/assets/photos から選定。Adobe Stock・Unsplash・Firefly生成画像・自社BLOG写真が混在。
+        公開時は1枚ずつ利用条件を確認すること。
+  OGP画像は公開時に絶対URL（https://〜）へ書き換えること。
+  ?shot をURLに付けると動きを止める（確認用。公開時に外す）
+-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "株式会社AKTホールディングス",
+  "foundingDate": "2020-08",
+  "telephone": "+81-45-774-3594",
+  "faxNumber": "+81-45-774-3571",
+  "address": { "@type": "PostalAddress", "postalCode": "236-0007", "addressRegion": "神奈川県", "addressLocality": "横浜市金沢区", "streetAddress": "白帆4-2 マリーナプラザ5F", "addressCountry": "JP" },
+  "subOrganization": [
+    { "@type": "Organization", "name": "株式会社アカサカテック", "url": "https://www.akasakatec.com/" },
+    { "@type": "Organization", "name": "株式会社AKT ConsTec", "url": "https://aktconstec.com/" },
+    { "@type": "Organization", "name": "CSGコンサルタント株式会社", "url": "https://csgconsultant.jp/" }
+  ]
+}
+</script>
+<style>
+  :root {
+    --akt-blue: #00295F;
+    --akt-deep: #001B40;
+    --akt-black: #231815;
+    --accent: #3E6DB3;
+    --gray-bg: #F3F4F5;
+    --gray-line: #C1C6C9;
+    --gray-text: #5A5F66;
+    --blue-pale: #DBE7ED;
+    --white: #FFFFFF;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  body {
+    font-family: "游ゴシック体", YuGothic, "游ゴシック", "Yu Gothic", "メイリオ", Meiryo, sans-serif;
+    font-weight: 500;
+    color: var(--akt-black);
+    line-height: 1.9;
+    background: var(--white);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+  .nw { display: inline-block; }
+
+  /* ヘッダー：写真の上では透明、スクロールで白に */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 30;
+    color: var(--white); transition: background .3s, color .3s, box-shadow .3s;
+  }
+  header.scrolled { background: rgba(255,255,255,.96); color: var(--akt-black); box-shadow: 0 1px 0 var(--gray-line); backdrop-filter: blur(6px); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 84px; max-width: none; }
+  /* ロゴ：写真の上では白、白背景ではネイビー */
+  .logo { display: block; position: relative; }
+  .logo-img { height: 22px; width: auto; }
+  .logo-img.on-light { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity .3s; }
+  .logo-img.on-dark { transition: opacity .3s; }
+  header.scrolled .logo-img.on-light, header.open .logo-img.on-light { opacity: 1; }
+  header.scrolled .logo-img.on-dark, header.open .logo-img.on-dark { opacity: 0; }
+  nav ul { display: flex; gap: 36px; align-items: center; list-style: none; font-size: 14px; font-weight: 700; letter-spacing: .06em; }
+  nav a { position: relative; padding: 4px 0; }
+  nav a:not(.nav-contact)::after {
+    content: ""; position: absolute; left: 0; bottom: -2px; width: 0; height: 2px; background: currentColor; transition: width .3s;
+  }
+  nav a:not(.nav-contact):hover::after, nav a.current::after { width: 100%; }
+  .nav-contact { border: 1px solid currentColor; padding: 10px 24px; transition: background .3s, color .3s; }
+  .nav-contact:hover { background: var(--white); color: var(--akt-blue); }
+  header.scrolled .nav-contact { background: var(--akt-blue); border-color: var(--akt-blue); color: var(--white); }
+  header.scrolled .nav-contact:hover { background: var(--akt-deep); }
+  .menu-btn { display: none; }
+
+  /* ヒーロー */
+  .hero {
+    position: relative; height: 92vh; min-height: 640px; max-height: 920px; color: var(--white);
+    display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: url("images/hero.jpg") 82% center/cover no-repeat;
+    animation: slowzoom 18s ease-out forwards;
+  }
+  @keyframes slowzoom { from { transform: scale(1.12); } to { transform: scale(1); } }
+  .hero::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(100deg, rgba(0,27,64,.92) 0%, rgba(0,41,95,.62) 52%, rgba(0,41,95,.12) 100%);
+  }
+  .hero .wrap { position: relative; z-index: 1; width: 100%; }
+  .hero .main { padding-bottom: 72px; }
+  .hero .company { font-size: 15px; font-weight: 700; letter-spacing: .12em; display: flex; align-items: center; gap: 14px; }
+  .hero .company::before { content: ""; width: 40px; height: 2px; background: var(--white); }
+  .hero h1 { font-size: 50px; line-height: 1.5; margin: 22px 0 28px; font-weight: 700; letter-spacing: .06em; }
+  .hero .purpose-label { display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .2em; border: 1px solid rgba(255,255,255,.6); padding: 2px 14px; margin-bottom: 24px; }
+  .hero p { font-size: 16px; max-width: 620px; opacity: .92; }
+  .hero-in { opacity: 0; transform: translateY(24px); animation: heroin 1.1s ease forwards; }
+  .hero-in.d1 { animation-delay: .2s; } .hero-in.d2 { animation-delay: .45s; } .hero-in.d3 { animation-delay: .7s; }
+  @keyframes heroin { to { opacity: 1; transform: none; } }
+  /* ヒーロー下部：グループ3社への入口 */
+  .hero-group { position: relative; z-index: 1; border-top: 1px solid rgba(255,255,255,.25); background: rgba(0,27,64,.35); backdrop-filter: blur(4px); }
+  .hero-group .wrap { display: grid; grid-template-columns: 180px repeat(3, 1fr); }
+  .hero-group .label { font-size: 11px; letter-spacing: .3em; font-weight: 700; opacity: .75; display: flex; align-items: center; }
+  .hero-group a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 22px 28px; border-left: 1px solid rgba(255,255,255,.2); transition: background .3s; }
+  .hero-group a:hover { background: rgba(255,255,255,.1); }
+  .hero-group a::after { content: "→"; opacity: .7; transition: transform .3s; }
+  .hero-group a:hover::after { transform: translateX(4px); }
+  .hero-group .kw { display: block; font-size: 11px; letter-spacing: .25em; opacity: .7; }
+  .hero-group .nm { display: block; font-size: 14px; font-weight: 700; }
+
+  /* セクション共通 */
+  section { padding: 128px 0; }
+  .sec-head { margin-bottom: 64px; }
+  .sec-head .en { font-size: 44px; font-weight: 700; letter-spacing: .08em; color: var(--akt-blue); line-height: 1.2; display: flex; align-items: baseline; gap: 18px; }
+  .sec-head .idx { font-size: 14px; letter-spacing: .1em; color: var(--accent); }
+  .sec-head h2 { font-size: 15px; margin-top: 10px; letter-spacing: .1em; display: flex; align-items: center; gap: 12px; }
+  .sec-head h2::before { content: ""; width: 32px; height: 2px; background: var(--akt-blue); }
+  .sec-head p { margin-top: 24px; max-width: 760px; text-wrap: balance; }
+  .sec-head.center { text-align: center; }
+  .sec-head.center .en, .sec-head.center h2 { justify-content: center; }
+  .sec-head.center p { margin-left: auto; margin-right: auto; }
+
+  /* 組織図（グループ体制） */
+  .structure { padding-top: 120px; position: relative; }
+  .structure::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 420px;
+    background: linear-gradient(var(--gray-bg), rgba(243,244,245,0));
+  }
+  .structure .wrap { position: relative; }
+  /* AKT GROUP の枠：HD（親）と3社（子）の全体を囲む */
+  .org { max-width: 1120px; margin: 0 auto; position: relative; border: 1px solid rgba(0,41,95,.22); background: rgba(0,41,95,.025); padding: 72px 40px 44px; }
+  .org-group-label { position: absolute; top: 0; left: 0; background: var(--akt-blue); color: var(--white); font-size: 13px; font-weight: 700; letter-spacing: .3em; padding: 8px 20px 8px 22px; }
+  .org-group-label small { font-size: 11px; letter-spacing: .12em; opacity: .8; margin-left: 10px; font-weight: 400; }
+  .org-top { display: flex; justify-content: center; position: relative; }
+  .org-hd {
+    background: var(--akt-blue); color: var(--white); text-align: center;
+    width: 460px; padding: 32px 32px 28px; position: relative; z-index: 1;
+    box-shadow: 0 18px 40px rgba(0,41,95,.25);
+  }
+  .org-hd .tag { font-size: 12px; letter-spacing: .3em; font-weight: 700; opacity: .8; margin-bottom: 10px; }
+  .org-hd .hd-logo { margin: 0 0 14px; }
+  .org-hd .hd-logo img { height: 24px; width: auto; max-width: 100%; margin: 0 auto; display: block; }
+  .org-hd .name { font-size: 24px; font-weight: 700; letter-spacing: .06em; margin: 0 0 6px; }
+  .org-hd .duty { font-size: 14px; font-weight: 700; letter-spacing: .1em; border-top: 1px solid rgba(255,255,255,.3); padding-top: 12px; opacity: .92; }
+  .org-children {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;
+    position: relative; padding-top: 72px;
+  }
+  .org-children::before {
+    content: ""; position: absolute; left: 50%; top: 0; width: 2px; height: 36px; background: var(--akt-blue); transform: translateX(-1px);
+  }
+  .org-children::after {
+    content: ""; position: absolute; top: 36px; left: calc((100% - 64px) / 6); right: calc((100% - 64px) / 6); height: 2px; background: var(--akt-blue);
+  }
+  .org-co { position: relative; background: var(--white); border: 1px solid var(--gray-line); text-align: center; transition: transform .4s, box-shadow .4s, border-color .4s; }
+  .org-co:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(0,41,95,.12); border-color: var(--akt-blue); }
+  .org-co::before {
+    content: ""; position: absolute; left: 50%; top: -37px; width: 2px; height: 36px; background: var(--akt-blue); transform: translateX(-1px);
+  }
+  .org-hd .tag .sep, .org-co .kw .sep { margin: 0 .5em; opacity: .6; letter-spacing: 0; }
+  .org-hd .tag .ja, .org-co .kw .ja { letter-spacing: .08em; font-size: 13px; }
+  .org-hd .tag { border-top: 1px solid rgba(255,255,255,.3); padding-top: 12px; margin-top: 12px; opacity: .95; }
+  .org-co .inner { padding: 32px 20px 28px; }
+  .org-co .co-logo { height: 34px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
+  .org-co .co-logo img { height: 22px; width: auto; }
+  .org-co .co-logo img[src*="aktc"] { height: 34px; }
+  .org-co .kw { font-size: 12px; letter-spacing: .25em; font-weight: 700; color: var(--akt-blue); }
+  .org-co .name { font-size: 17px; font-weight: 700; margin: 0 0 8px; }
+  .org-co .field { font-size: 13px; color: var(--gray-text); }
+
+  /* 当社の役割 */
+  .role { background: var(--gray-bg); }
+  .roles3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .role-item { background: var(--white); padding: 44px 36px; position: relative; border-top: 3px solid transparent; transition: border-color .4s, box-shadow .4s; }
+  .role-item:hover { border-top-color: var(--akt-blue); box-shadow: 0 14px 30px rgba(0,41,95,.08); }
+  .role-item .no { font-size: 48px; font-weight: 700; color: var(--blue-pale); line-height: 1; position: absolute; right: 36px; top: 32px; }
+  .role-item .icon { width: 44px; height: 44px; color: var(--akt-blue); }
+  .role-item h3 { font-size: 20px; margin: 20px 0 12px; letter-spacing: .04em; }
+  .role-item p { font-size: 15px; }
+
+  /* 写真の帯 */
+  .band {
+    position: relative; height: 360px; color: var(--white); display: flex; align-items: center;
+    background: url("images/band.jpg") center/cover fixed no-repeat;
+  }
+  .band::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,27,64,.88) 0%, rgba(0,27,64,.55) 60%, rgba(0,27,64,.3) 100%); }
+  .band .wrap { position: relative; width: 100%; }
+  .band p { font-size: 28px; font-weight: 700; letter-spacing: .06em; line-height: 1.7; }
+  .band small { display: block; font-size: 13px; letter-spacing: .2em; opacity: .8; margin-top: 12px; }
+
+  /* グループ会社紹介 */
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .card { background: var(--white); border: 1px solid var(--gray-line); display: flex; flex-direction: column; transition: transform .4s, box-shadow .4s; }
+  .card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(0,41,95,.15); }
+  .card .photo { position: relative; aspect-ratio: 16 / 9; overflow: hidden; }
+  .card .photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s; }
+  .card:hover .photo img { transform: scale(1.06); }
+  .card .num {
+    position: absolute; left: 0; bottom: 0; background: var(--akt-blue); color: var(--white);
+    font-size: 12px; font-weight: 700; letter-spacing: .2em; padding: 6px 16px;
+  }
+  .card .body { padding: 28px 28px 30px; display: flex; flex-direction: column; flex: 1; }
+  .card .co-logo { height: 40px; display: flex; align-items: center; margin-bottom: 18px; }
+  .card .co-logo img { height: 28px; width: auto; max-width: 100%; }
+  .card .co-logo img[src*="aktc"] { height: 40px; }
+  .card .role-label { font-size: 13px; color: var(--gray-text); }
+  .card h3 { font-size: 18px; margin: 2px 0 12px; letter-spacing: .04em; }
+  .card p { font-size: 14px; flex: 1; }
+  /* 各社サイトへのリンク：文字＋押せる丸アイコン */
+  .card .more {
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    border-top: 1px solid var(--gray-line); padding-top: 18px; margin-top: 22px; color: var(--akt-blue);
+  }
+  .card .more-txt { font-size: 14px; font-weight: 700; letter-spacing: .04em; line-height: 1.5; }
+  .card .more-txt small { display: block; font-size: 12px; font-weight: 400; color: var(--gray-text); letter-spacing: .02em; }
+  .card .more-ico {
+    flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--akt-blue);
+    display: flex; align-items: center; justify-content: center; transition: background .3s, color .3s;
+  }
+  .card .more-ico svg { width: 18px; height: 18px; }
+  .card:hover .more-ico { background: var(--akt-blue); color: var(--white); }
+
+  /* 会社概要 */
+  .profile { background: var(--gray-bg); }
+  .profile-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: stretch; }
+  /* 会社概要の左：ロゴのパネル */
+  .profile-logo {
+    position: relative; min-height: 420px; overflow: hidden;
+    background: linear-gradient(150deg, var(--akt-blue) 0%, var(--akt-deep) 100%);
+    display: flex; flex-direction: column; justify-content: center; padding: 48px;
+  }
+  .profile-logo img { width: 100%; max-width: 340px; height: auto; position: relative; }
+  .profile-logo .ja { color: var(--white); font-size: 14px; letter-spacing: .12em; margin-top: 20px; opacity: .85; position: relative; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; background: var(--white); border-top: 2px solid var(--akt-blue); }
+  th, td { text-align: left; padding: 22px 28px; border-bottom: 1px solid var(--gray-line); vertical-align: top; }
+  th { width: 150px; font-weight: 700; color: var(--akt-blue); background: #FAFBFC; }
+  td .sub { display: block; font-size: 13px; color: var(--gray-text); }
+
+  /* お問い合わせ */
+  .contact {
+    position: relative; color: var(--white); padding: 120px 0;
+    background: url("images/contact_bg.jpg?v=3") center 62%/cover no-repeat;
+  }
+  .contact::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,27,64,.55) 0%, rgba(0,27,64,.72) 55%, rgba(0,27,64,.85) 100%); }
+  .contact .wrap { position: relative; display: grid; grid-template-columns: 1fr 1.15fr; gap: 72px; align-items: start; }
+  .contact .en { font-size: 44px; font-weight: 700; letter-spacing: .08em; line-height: 1.2; }
+  .contact h2 { font-size: 15px; letter-spacing: .1em; margin-top: 8px; }
+  .contact .lead { margin-top: 20px; opacity: .9; }
+  .contact-box { background: var(--white); color: var(--akt-black); padding: 36px 40px; }
+  .contact-box .ttl { font-size: 13px; font-weight: 700; color: var(--akt-blue); letter-spacing: .1em; }
+  .contact-row { display: flex; align-items: center; gap: 18px; padding: 18px 0; border-bottom: 1px solid var(--gray-line); }
+  .contact-row:last-of-type { border-bottom: none; }
+  .contact-row svg { width: 28px; height: 28px; color: var(--akt-blue); flex: none; }
+  .contact-row .val { font-size: 24px; font-weight: 700; letter-spacing: .04em; color: var(--akt-blue); line-height: 1.4; }
+  .contact-row .val.mail { font-size: 19px; display: block; text-decoration: none; }
+  .contact-row .val.mail:hover { text-decoration: underline; }
+  .contact-row .val.tel { display: block; text-decoration: none; }
+  .contact-row .note { font-size: 12px; color: var(--gray-text); }
+  .contact-product { background: var(--white); color: var(--akt-black); padding: 36px 40px; }
+  .contact-product .ttl { font-size: 13px; font-weight: 700; color: var(--akt-blue); letter-spacing: .1em; margin-bottom: 8px; }
+  .contact-product ul { list-style: none; }
+  .contact-product a { display: flex; justify-content: space-between; align-items: center; font-size: 16px; font-weight: 700; color: var(--akt-blue); padding: 18px 0; border-bottom: 1px solid var(--gray-line); }
+  .contact-product li:last-child a { border-bottom: none; padding-bottom: 4px; }
+  .contact-product a::after { content: "↗"; transition: transform .3s; }
+  .contact-product a:hover::after { transform: translate(3px, -3px); }
+
+  footer { background: var(--akt-deep); color: #C8D2DE; font-size: 13px; padding: 64px 0 32px; }
+  footer .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; margin-bottom: 40px; }
+  footer .foot-logo { height: 20px; width: auto; margin-bottom: 12px; }
+  footer .links { display: flex; flex-wrap: wrap; gap: 28px; }
+  footer .links a:hover { color: var(--white); }
+  footer .group-links { font-size: 12px; margin-bottom: 24px; display: flex; flex-wrap: wrap; gap: 8px 24px; }
+  footer .group-links span { color: var(--white); font-weight: 700; }
+  footer .group-links a:hover { color: var(--white); }
+  footer .copy { border-top: 1px solid #2C4468; padding-top: 20px; font-size: 12px; }
+
+  /* ページ上部へ戻る */
+  .to-top {
+    position: fixed; right: 24px; bottom: 24px; z-index: 25; width: 48px; height: 48px;
+    background: var(--akt-blue); color: var(--white); display: grid; place-items: center;
+    opacity: 0; pointer-events: none; transition: opacity .3s;
+  }
+  .to-top.show { opacity: 1; pointer-events: auto; }
+  .to-top svg { width: 20px; height: 20px; }
+
+  /* スクロールでフェードイン */
+  .fade { opacity: 0; transform: translateY(32px); transition: opacity .9s ease, transform .9s ease; }
+  .fade.show { opacity: 1; transform: none; }
+  .cards .fade:nth-child(2), .roles3 .fade:nth-child(2) { transition-delay: .15s; }
+  .cards .fade:nth-child(3), .roles3 .fade:nth-child(3) { transition-delay: .3s; }
+  /* 確認用スクリーンショット（URLに ?shot）・動きを減らす設定では動きを止める */
+  .noanim .fade, .noanim .hero-in { opacity: 1; transform: none; transition: none; animation: none; }
+  .noanim .hero-bg { animation: none; }
+  .noanim .band { background-attachment: scroll; }
+  @media (prefers-reduced-motion: reduce) {
+    .fade, .hero-in { opacity: 1; transform: none; transition: none; animation: none; }
+    .hero-bg { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  @media (max-width: 960px) {
+    html { scroll-padding-top: 68px; }
+    .wrap { padding: 0 24px; }
+    header .wrap { height: 68px; }
+    .logo-img { height: 17px; }
+    /* スマホ用メニュー */
+    .menu-btn {
+      display: grid; place-items: center; width: 44px; height: 44px; background: none; border: none; color: inherit; cursor: pointer; position: relative; z-index: 2;
+    }
+    .menu-btn span, .menu-btn span::before, .menu-btn span::after {
+      display: block; width: 24px; height: 2px; background: currentColor; position: relative; transition: transform .3s, background .3s;
+    }
+    .menu-btn span::before, .menu-btn span::after { content: ""; position: absolute; left: 0; }
+    .menu-btn span::before { top: -8px; } .menu-btn span::after { top: 8px; }
+    header.open .menu-btn span { background: transparent; }
+    header.open .menu-btn span::before { transform: translateY(8px) rotate(45deg); }
+    header.open .menu-btn span::after { transform: translateY(-8px) rotate(-45deg); }
+    nav {
+      position: fixed; inset: 68px 0 auto 0; background: var(--white); color: var(--akt-black);
+      box-shadow: 0 12px 24px rgba(0,0,0,.12); transform: translateY(-8px); opacity: 0; pointer-events: none; transition: opacity .3s, transform .3s;
+    }
+    header.open nav { opacity: 1; transform: none; pointer-events: auto; }
+    header.open { background: var(--white); color: var(--akt-black); }
+    nav ul { flex-direction: column; align-items: stretch; gap: 0; padding: 8px 24px 24px; }
+    nav li a { display: block; padding: 16px 0; border-bottom: 1px solid var(--gray-line); }
+    nav a:not(.nav-contact)::after { display: none; }
+    nav .nav-contact { margin-top: 16px; text-align: center; background: var(--akt-blue); border-color: var(--akt-blue); color: var(--white); padding: 14px; }
+    .hero { min-height: 620px; }
+    .hero h1 { font-size: 26px; }
+    .hero p { font-size: 15px; }
+    .hero .main { padding-bottom: 40px; }
+    .hero-group .wrap { grid-template-columns: 1fr; padding: 0; }
+    .hero-group .label { padding: 12px 24px 4px; }
+    .hero-group a { border-left: none; border-top: 1px solid rgba(255,255,255,.15); padding: 12px 24px; }
+    section { padding: 88px 0; }
+    .sec-head { margin-bottom: 44px; }
+    .sec-head .en, .contact .en { font-size: 32px; }
+    .org { padding: 60px 16px 28px; }
+    .org-hd { width: 100%; padding: 28px 20px 24px; }
+    .org-hd .name { font-size: clamp(14px, 4.3vw, 17px); letter-spacing: .02em; white-space: nowrap; }
+    .org-hd .hd-logo img { height: 20px; }
+    .org-hd .tag { letter-spacing: .12em; font-size: 11px; white-space: nowrap; }
+    .org-hd .tag .ja { font-size: 12px; letter-spacing: .04em; }
+    .org-hd .tag .sep { margin: 0 .35em; }
+    /* 組織図：縦並びにし、左の縦線でつなぐ */
+    .org-children { grid-template-columns: 1fr; gap: 20px; padding: 32px 0 0 28px; }
+    .org-children::before, .org-children::after { display: none; }
+    .org-co::before { left: -28px; top: 60px; width: 28px; height: 2px; transform: none; }
+    .org-co::after { content: ""; position: absolute; left: -28px; top: -20px; width: 2px; height: 82px; background: var(--akt-blue); }
+    .org-co:first-child::after { top: -32px; height: 94px; }
+    .roles3, .cards, .profile-grid, .contact .wrap { grid-template-columns: 1fr; gap: 32px; }
+    .role-item { padding: 36px 28px; }
+    .band { height: 280px; background-attachment: scroll; }
+    .band p { font-size: 20px; }
+    .profile-logo { min-height: 200px; padding: 36px 28px; }
+    th, td { padding: 16px 14px; }
+    th { width: 96px; }
+    .contact-box, .contact-product { padding: 24px; }
+    .contact-row .val { font-size: 20px; }
+    .contact-row .val.mail { font-size: 16px; }
+    footer .top { flex-direction: column; }
+    .to-top { right: 16px; bottom: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header id="header">
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="株式会社AKTホールディングス トップへ">
+      <img class="logo-img on-dark" src="images/logo_white.png" alt="AKT Holdings">
+      <img class="logo-img on-light" src="images/logo_navy.png" alt="">
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="メニューを開く" aria-expanded="false"><span></span></button>
+    <nav>
+      <ul>
+        <li><a href="#structure">グループ体制</a></li>
+        <li><a href="#role">当社の役割</a></li>
+        <li><a href="#companies">グループ会社</a></li>
+        <li><a href="#profile">会社概要</a></li>
+        <li><a class="nav-contact" href="#contact">お問い合わせ</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" style="padding:0">
+  <div class="hero-bg"></div>
+  <div class="wrap main">
+    <div class="company hero-in">株式会社AKTホールディングス</div>
+    <h1 class="hero-in d1"><span class="nw">独自の発想と挑戦で、</span><br><span class="nw">社会を支える現場を</span><span class="nw">支える</span></h1>
+    <p class="hero-in d2">株式会社AKTホールディングスは、AKTグループ全体を統括する会社です。開発販売・導入支援・測量解析を担う各社をつなぎ、お客様の現場をグループとして一貫して支えられる体制をつくります。</p>
+  </div>
+  <div class="hero-group hero-in d3">
+    <div class="wrap">
+      <div class="label">AKT GROUP</div>
+      <a href="#companies"><span><span class="kw">PRODUCT</span><span class="nm">株式会社アカサカテック</span></span></a>
+      <a href="#companies"><span><span class="kw">SERVICE</span><span class="nm">株式会社AKT ConsTec</span></span></a>
+      <a href="#companies"><span><span class="kw">SURVEY</span><span class="nm">CSGコンサルタント株式会社</span></span></a>
+    </div>
+  </div>
+</section>
+
+<section class="structure" id="structure">
+  <div class="wrap">
+    <div class="sec-head center fade">
+      <div class="en"><span class="idx">01</span>GROUP STRUCTURE</div>
+      <h2>グループ体制</h2>
+      <p><span class="nw">AKTグループは、株式会社AKTホールディングスと、</span><span class="nw">開発販売・導入支援・測量解析の</span><span class="nw">各分野を担う3社で構成しています。</span></p>
+    </div>
+    <div class="org fade">
+      <div class="org-group-label">AKT GROUP<small>AKTグループ</small></div>
+      <div class="org-top">
+        <div class="org-hd">
+          <div class="hd-logo"><img src="images/logo_white.png" alt="AKT Holdings"></div>
+          <div class="name">株式会社AKTホールディングス</div>
+          <div class="tag">MANAGEMENT<span class="sep">/</span><span class="ja">グループ全体を統括</span></div>
+        </div>
+      </div>
+      <div class="org-children">
+        <a class="org-co" href="#companies">
+          <div class="inner">
+            <div class="co-logo"><img src="images/logo_akt.png" alt="AKT"></div>
+            <div class="name">株式会社アカサカテック</div>
+            <div class="kw">PRODUCT<span class="sep">/</span><span class="ja">開発販売</span></div>
+          </div>
+        </a>
+        <a class="org-co" href="#companies">
+          <div class="inner">
+            <div class="co-logo"><img src="images/logo_aktc.png" alt="AKT ConsTec"></div>
+            <div class="name">株式会社AKT ConsTec</div>
+            <div class="kw">SERVICE<span class="sep">/</span><span class="ja">導入支援</span></div>
+          </div>
+        </a>
+        <a class="org-co" href="#companies">
+          <div class="inner">
+            <div class="co-logo"><img src="images/logo_csg.png" alt="CSG"></div>
+            <div class="name">CSGコンサルタント株式会社</div>
+            <div class="kw">SURVEY<span class="sep">/</span><span class="ja">測量解析</span></div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="role" id="role">
+  <div class="wrap">
+    <div class="sec-head fade">
+      <div class="en"><span class="idx">02</span>OUR ROLE</div>
+      <h2>当社の役割</h2>
+      <p>当社は、AKTグループ全体を統括しています。グループ各社がそれぞれの強みを生かしながら連携できる体制を整え、お客様が安心して長くお付き合いいただけるグループであり続けることを目指します。</p>
+    </div>
+    <div class="roles3">
+      <div class="role-item fade">
+        <div class="no">01</div>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg>
+        <h3>各社をつなぐ</h3>
+        <p>開発販売から導入支援、測量解析まで。各社が連携し、お客様の現場にグループとして一貫してお応えできる体制を整えます。</p>
+      </div>
+      <div class="role-item fade">
+        <div class="no">02</div>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>
+        <h3>各社の力を引き出す</h3>
+        <p>グループ全体の運営を支え、各社が製品・サービスの質を高めることに力を注げる環境をつくります。</p>
+      </div>
+      <div class="role-item fade">
+        <div class="no">03</div>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg>
+        <h3>信頼を積み重ねる</h3>
+        <p>グループとして一貫した姿勢で情報をお届けし、お客様に安心してお付き合いいただける関係を築きます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="band">
+  <div class="wrap fade">
+    <p><span class="nw">開発販売・導入支援・</span><span class="nw">測量解析の3社が、</span><br><span class="nw">それぞれの強みを生かし、</span><span class="nw">連携して現場を支えています。</span></p>
+    <small>AKT GROUP</small>
+  </div>
+</div>
+
+<section class="companies" id="companies">
+  <div class="wrap">
+    <div class="sec-head fade">
+      <div class="en"><span class="idx">03</span>GROUP COMPANIES</div>
+      <h2>グループ会社紹介</h2>
+    </div>
+    <div class="cards">
+      <a class="card fade" href="https://www.akasakatec.com/" target="_blank" rel="noopener" aria-label="株式会社アカサカテック 公式サイト（新しいタブで開きます）">
+        <div class="photo"><img src="images/develop.jpg" alt="GNSS測量機を扱う技術者"><span class="num">PRODUCT</span></div>
+        <div class="body">
+          <div class="co-logo"><img src="images/logo_akt.png" alt="AKT"></div>
+          <div class="role-label">開発販売</div>
+          <h3>株式会社アカサカテック</h3>
+          <p>現場の声に応えた小回りの利く製品開発と全国販売網を活用した製品のご提案。</p>
+          <span class="more"><span class="more-txt">公式サイトを見る<small>www.akasakatec.com</small></span><span class="more-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></span></span>
+        </div>
+      </a>
+      <a class="card fade" href="https://aktconstec.com/" target="_blank" rel="noopener" aria-label="株式会社AKT ConsTec 公式サイト（新しいタブで開きます）">
+        <div class="photo"><img src="images/service.jpg" alt="アンテナを設置する技術者"><span class="num">SERVICE</span></div>
+        <div class="body">
+          <div class="co-logo"><img src="images/logo_aktc.png" alt="AKT ConsTec"></div>
+          <div class="role-label">導入支援</div>
+          <h3>株式会社AKT ConsTec</h3>
+          <p>現場での機材設置や操作説明、導入指導や不具合時の遠隔サポートまでを一貫してご提供。</p>
+          <span class="more"><span class="more-txt">公式サイトを見る<small>aktconstec.com</small></span><span class="more-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></span></span>
+        </div>
+      </a>
+      <a class="card fade" href="https://csgconsultant.jp/" target="_blank" rel="noopener" aria-label="CSGコンサルタント株式会社 公式サイト（新しいタブで開きます）">
+        <div class="photo"><img src="images/survey.jpg" alt="穏やかな湾に浮かぶ小舟"><span class="num">SURVEY</span></div>
+        <div class="body">
+          <div class="co-logo"><img src="images/logo_csg.png" alt="CSG"></div>
+          <div class="role-label">測量解析</div>
+          <h3>CSGコンサルタント株式会社</h3>
+          <p>最先端の測量技術により取得した各種計測データから、3次元点群データを作成しご提供。</p>
+          <span class="more"><span class="more-txt">公式サイトを見る<small>csgconsultant.jp</small></span><span class="more-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></span></span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="profile" id="profile">
+  <div class="wrap">
+    <div class="sec-head fade">
+      <div class="en"><span class="idx">04</span>PROFILE</div>
+      <h2>会社概要</h2>
+    </div>
+    <div class="profile-grid fade">
+      <div class="profile-logo"><img src="images/logo_white.png" alt="AKT Holdings"><div class="ja">株式会社AKTホールディングス</div></div>
+      <table>
+        <tr><th>社名</th><td>株式会社AKTホールディングス</td></tr>
+        <tr><th>設立</th><td>2020年8月</td></tr>
+        <tr><th>代表者</th><td>代表取締役社長　加瀬 太郎</td></tr>
+        <tr><th>所在地</th><td>〒236-0007<br>神奈川県横浜市金沢区白帆4-2 マリーナプラザ5F</td></tr>
+        <tr><th>電話 / FAX</th><td>045-774-3594 / 045-774-3571</td></tr>
+        <tr><th>事業内容</th><td>グループ会社の経営管理<br>グループ会社の広報・総務<br>不動産事業</td></tr>
+        <tr><th>グループ会社</th><td>株式会社アカサカテック<br>株式会社AKT ConsTec<br>CSGコンサルタント株式会社</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap fade">
+    <div>
+      <div class="en">CONTACT</div>
+      <h2>お問い合わせ</h2>
+      <p class="lead">製品・サービスに関するお問い合わせは、各グループ会社の窓口で承ります。</p>
+    </div>
+    <div class="contact-product">
+      <div class="ttl">グループ各社のお問い合わせ窓口</div>
+      <ul>
+        <li><a href="https://www.akasakatec.com/contact/" target="_blank" rel="noopener">株式会社アカサカテック</a></li>
+        <li><a href="https://aktconstec.com/contact/" target="_blank" rel="noopener">株式会社AKT ConsTec</a></li>
+        <li><a href="https://csgconsultant.jp/contact" target="_blank" rel="noopener">CSGコンサルタント株式会社</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <div class="name"><img class="foot-logo" src="images/logo_white.png" alt="AKT Holdings">株式会社AKTホールディングス</div>
+      <div class="links">
+        <a href="#structure">グループ体制</a><a href="#role">当社の役割</a><a href="#companies">グループ会社</a><a href="#profile">会社概要</a><a href="#contact">お問い合わせ</a>
+      </div>
+    </div>
+    <div class="group-links">
+      <span>グループ会社</span>
+      <a href="https://www.akasakatec.com/" target="_blank" rel="noopener">株式会社アカサカテック</a>
+      <a href="https://aktconstec.com/" target="_blank" rel="noopener">株式会社AKT ConsTec</a>
+      <a href="https://csgconsultant.jp/" target="_blank" rel="noopener">CSGコンサルタント株式会社</a>
+    </div>
+    <div class="copy">© AKT Holdings All Rights Reserved.</div>
+  </div>
+</footer>
+
+<a class="to-top" id="toTop" href="#" aria-label="ページの先頭へ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg></a>
+
+<script>
+  if (/[?&]shot/.test(location.search)) document.documentElement.classList.add('noanim');
+
+  // ヘッダー：スクロールしたら白背景に／上へ戻るボタンの表示
+  const header = document.getElementById('header');
+  const toTop = document.getElementById('toTop');
+  const onScroll = () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+    toTop.classList.toggle('show', window.scrollY > 600);
+  };
+  window.addEventListener('scroll', onScroll); onScroll();
+
+  // スマホ用メニューの開閉
+  const menuBtn = document.getElementById('menuBtn');
+  menuBtn.addEventListener('click', () => {
+    const open = header.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open);
+    menuBtn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+  });
+  document.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => {
+    header.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false);
+  }));
+
+  // 画面に入った要素をフェードイン
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.fade').forEach(el => io.observe(el));
+
+  // いま見ているセクションのメニューに下線を付ける
+  const navLinks = [...document.querySelectorAll('nav a:not(.nav-contact)')];
+  const spySecs = ['structure', 'role', 'companies', 'profile'].map(id => document.getElementById(id));
+  const contactSec = document.getElementById('contact');
+  const onSpy = () => {
+    const mid = window.innerHeight / 2;
+    let cur = null;
+    spySecs.forEach(s => { if (s.getBoundingClientRect().top <= mid) cur = s.id; });
+    if (contactSec.getBoundingClientRect().top <= mid) cur = null;
+    navLinks.forEach(a => a.classList.toggle('current', a.getAttribute('href') === '#' + cur));
+  };
+  window.addEventListener('scroll', onSpy); onSpy();
+</script>
+</body>
+</html>
