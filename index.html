@@ -5,10 +5,10 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>株式会社AKTホールディングス</title>
-<meta name="description" content="株式会社AKTホールディングスは、開発販売・導入支援・測量解析を担うグループ各社をつなぎ、AKTグループ全体を統括する会社です。">
+<meta name="description" content="株式会社AKTホールディングスは、衛星測位やクラウドなどの技術で建設・港湾・海洋の現場を支えるAKTグループの全体を統括する会社です。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="株式会社AKTホールディングス">
-<meta property="og:description" content="開発販売・導入支援・測量解析を担うグループ各社をつなぎ、AKTグループ全体を統括する会社です。">
+<meta property="og:description" content="衛星測位やクラウドなどの技術で建設・港湾・海洋の現場を支えるAKTグループの全体を統括する会社です。">
 <meta property="og:image" content="images/hero.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2300295F'/%3E%3Ctext x='32' y='41' font-family='Arial' font-weight='700' font-size='22' fill='white' text-anchor='middle'%3EAKT%3C/text%3E%3C/svg%3E">
 <!--
@@ -42,8 +42,14 @@
   ]
 }
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
 <style>
+  /* AKTのHPに合わせた書体：日本語は Noto Sans、英字の見出し・ラベル・電話番号は OCR-B */
   :root {
+    --font-ja: "Noto Sans JP", "Noto Sans Japanese", "游ゴシック体", YuGothic, "Yu Gothic", "メイリオ", Meiryo, sans-serif;
+    --font-en: "OCR-B", "OCR B W01 Regular", var(--font-ja);
     --akt-blue: #00295F;
     --akt-deep: #001B40;
     --akt-black: #231815;
@@ -57,10 +63,11 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; scroll-padding-top: 84px; }
   body {
-    font-family: "游ゴシック体", YuGothic, "游ゴシック", "Yu Gothic", "メイリオ", Meiryo, sans-serif;
-    font-weight: 500;
+    font-family: var(--font-ja);
+    font-weight: 400;
     color: var(--akt-black);
     line-height: 1.9;
+    letter-spacing: .05em;
     background: var(--white);
     -webkit-font-smoothing: antialiased;
   }
@@ -152,8 +159,9 @@
   .structure .wrap { position: relative; }
   /* AKT GROUP の枠：HD（親）と3社（子）の全体を囲む */
   .org { max-width: 1120px; margin: 0 auto; position: relative; border: 1px solid rgba(0,41,95,.22); background: rgba(0,41,95,.025); padding: 72px 40px 44px; }
-  .org-group-label { position: absolute; top: 0; left: 0; background: var(--akt-blue); color: var(--white); font-size: 13px; font-weight: 700; letter-spacing: .3em; padding: 8px 20px 8px 22px; }
-  .org-group-label small { font-size: 11px; letter-spacing: .12em; opacity: .8; margin-left: 10px; font-weight: 400; }
+  /* 枠の左上：AKT Group のロゴ（保護エリアは高さの1/5以上を確保） */
+  .org-group-label { position: absolute; top: 28px; left: 36px; line-height: 0; }
+  .org-group-label img { height: 20px; width: auto; }
   .org-top { display: flex; justify-content: center; position: relative; }
   .org-hd {
     background: var(--akt-blue); color: var(--white); text-align: center;
@@ -297,6 +305,15 @@
   footer .group-links a:hover { color: var(--white); }
   footer .copy { border-top: 1px solid #2C4468; padding-top: 20px; font-size: 12px; }
 
+  /* 英字の見出し・ラベルは OCR-B（AKTのHPと同じく、太さは標準・字間は詰め気味） */
+  .sec-head .en, .contact .en, .hero-group .label, .hero-group .kw,
+  .org-hd .tag, .org-co .kw, .card .num, .role-item .no, .band small {
+    font-family: var(--font-en); font-weight: 400;
+  }
+  .sec-head .en, .contact .en { letter-spacing: .02em; }
+  .hero-group .label, .hero-group .kw, .org-hd .tag, .org-co .kw, .card .num, .band small { letter-spacing: .1em; }
+  .org-hd .tag .ja, .org-co .kw .ja { font-family: var(--font-ja); font-weight: 500; letter-spacing: .08em; }
+
   /* ページ上部へ戻る */
   .to-top {
     position: fixed; right: 24px; bottom: 24px; z-index: 25; width: 48px; height: 48px;
@@ -358,7 +375,9 @@
     section { padding: 88px 0; }
     .sec-head { margin-bottom: 44px; }
     .sec-head .en, .contact .en { font-size: 32px; }
-    .org { padding: 60px 16px 28px; }
+    .org { padding: 68px 16px 28px; }
+    .org-group-label { top: 22px; left: 16px; }
+    .org-group-label img { height: 16px; }
     .org-hd { width: 100%; padding: 28px 20px 24px; }
     .org-hd .name { font-size: clamp(14px, 4.3vw, 17px); letter-spacing: .02em; white-space: nowrap; }
     .org-hd .hd-logo img { height: 20px; }
@@ -412,7 +431,7 @@
   <div class="wrap main">
     <div class="company hero-in">株式会社AKTホールディングス</div>
     <h1 class="hero-in d1"><span class="nw">独自の発想と挑戦で、</span><br><span class="nw">社会を支える現場を</span><span class="nw">支える</span></h1>
-    <p class="hero-in d2">株式会社AKTホールディングスは、AKTグループ全体を統括する会社です。開発販売・導入支援・測量解析を担う各社をつなぎ、お客様の現場をグループとして一貫して支えられる体制をつくります。</p>
+    <p class="hero-in d2"><span class="nw">株式会社AKTホールディングスは、</span><span class="nw">AKTグループ全体を統括する会社です。</span><br><span class="nw">グループ各社とともに、</span><span class="nw">衛星測位やクラウドなどの技術を、</span><span class="nw">建設・港湾・海洋など</span><span class="nw">社会を支える現場で働くお客様に</span><span class="nw">お届けし、</span><span class="nw">現場を通じて社会に貢献していきます。</span></p>
   </div>
   <div class="hero-group hero-in d3">
     <div class="wrap">
@@ -426,13 +445,13 @@
 
 <section class="structure" id="structure">
   <div class="wrap">
-    <div class="sec-head center fade">
+    <div class="sec-head fade">
       <div class="en"><span class="idx">01</span>GROUP STRUCTURE</div>
       <h2>グループ体制</h2>
-      <p><span class="nw">AKTグループは、株式会社AKTホールディングスと、</span><span class="nw">開発販売・導入支援・測量解析の</span><span class="nw">各分野を担う3社で構成しています。</span></p>
+      <p><span class="nw">AKTグループは、</span><span class="nw">株式会社AKTホールディングスと、</span><span class="nw">3つの事業会社で構成されています。</span></p>
     </div>
     <div class="org fade">
-      <div class="org-group-label">AKT GROUP<small>AKTグループ</small></div>
+      <div class="org-group-label"><img src="images/logo_akt_group_navy.png" alt="AKT Group" width="1470" height="140"></div>
       <div class="org-top">
         <div class="org-hd">
           <div class="hd-logo"><img src="images/logo_white.png" alt="AKT Holdings"></div>
@@ -472,14 +491,14 @@
     <div class="sec-head fade">
       <div class="en"><span class="idx">02</span>OUR ROLE</div>
       <h2>当社の役割</h2>
-      <p>当社は、AKTグループ全体を統括しています。グループ各社がそれぞれの強みを生かしながら連携できる体制を整え、お客様が安心して長くお付き合いいただけるグループであり続けることを目指します。</p>
+      <p><span class="nw">当社は、グループ全体を統括する立場から、</span><span class="nw">次の3つの役割を担っています。</span></p>
     </div>
     <div class="roles3">
       <div class="role-item fade">
         <div class="no">01</div>
         <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg>
         <h3>各社をつなぐ</h3>
-        <p>開発販売から導入支援、測量解析まで。各社が連携し、お客様の現場にグループとして一貫してお応えできる体制を整えます。</p>
+        <p>グループ各社が強みを生かしながら連携できる体制を整え、お客様の現場にグループとしてお応えします。</p>
       </div>
       <div class="role-item fade">
         <div class="no">02</div>
@@ -491,7 +510,7 @@
         <div class="no">03</div>
         <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg>
         <h3>信頼を積み重ねる</h3>
-        <p>グループとして一貫した姿勢で情報をお届けし、お客様に安心してお付き合いいただける関係を築きます。</p>
+        <p>グループとして一貫した姿勢で情報をお届けし、お客様に安心して長くお付き合いいただける関係を築きます。</p>
       </div>
     </div>
   </div>
@@ -499,7 +518,7 @@
 
 <div class="band">
   <div class="wrap fade">
-    <p><span class="nw">開発販売・導入支援・</span><span class="nw">測量解析の3社が、</span><br><span class="nw">それぞれの強みを生かし、</span><span class="nw">連携して現場を支えています。</span></p>
+    <p><span class="nw">一つひとつの現場の課題に、</span><span class="nw">グループで向き合う。</span><br><span class="nw">お客様にとって最良の選択肢を</span><span class="nw">お届けすることを目指しています。</span></p>
     <small>AKT GROUP</small>
   </div>
 </div>
